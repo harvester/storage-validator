@@ -39,10 +39,10 @@ func (v *ValidationRun) createVolume(ctx context.Context) error {
 		},
 	}
 
-	if storageProfile != nil {
+	if storageProfile != nil && len(storageProfile.Status.ClaimPropertySets) > 0 {
 		// override pvc access modes and volume mode based on first element of storage profile ClaimPropertySets
-		pvc.Spec.AccessModes = storageProfile.Spec.ClaimPropertySets[0].AccessModes
-		pvc.Spec.VolumeMode = storageProfile.Spec.ClaimPropertySets[0].VolumeMode
+		pvc.Spec.AccessModes = storageProfile.Status.ClaimPropertySets[0].AccessModes
+		pvc.Spec.VolumeMode = storageProfile.Status.ClaimPropertySets[0].VolumeMode
 	}
 
 	// need to create pvc
